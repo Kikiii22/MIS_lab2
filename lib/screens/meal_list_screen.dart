@@ -18,6 +18,7 @@ class _MealsScreenState extends State<MealsScreen> {
   List<Meal> _meals = [];
   bool _isLoading = true;
   String _errorMessage = '';
+  List<Meal> _allMeals = [];
   final TextEditingController _searchController = TextEditingController();
 
   final Color _mainPink = const Color(0xFFFF6F91);
@@ -42,20 +43,31 @@ class _MealsScreenState extends State<MealsScreen> {
   }
 
   void _onSearchChanged() {
-    final query = _searchController.text.trim();
-    _loadMeals(category, searchQuery: query.isEmpty ? null : query);
+    final query = _searchController.text.toLowerCase().trim();
+
+    if (query.isEmpty) {
+      setState(() => _meals = _allMeals);
+    } else {
+      setState(() {
+        _meals = _allMeals.where((meal) {
+          return meal.strMeal.toLowerCase().contains(query);
+        }).toList();
+      });
+    }
   }
 
-  Future<void> _loadMeals(String category, {String? searchQuery}) async {
+  Future<void> _loadMeals(String category) async {
     setState(() {
       _isLoading = true;
       _errorMessage = '';
     });
     try {
-      final meals = searchQuery == null
-          ? await ApiService.loadMealsByCategory(category)
-          : await ApiService.searchMeals(searchQuery);
-      setState(() => _meals = meals);
+      final meals = await ApiService.loadMealsByCategory(category);
+
+      setState(() {
+        _allMeals = meals;
+        _meals = meals;
+      });
     } catch (e) {
       setState(() {
         _errorMessage = 'Failed to load meals';
