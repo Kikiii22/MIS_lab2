@@ -78,7 +78,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           ),
         ),
         title: Text(
-         'Meal App',
+          'Meal App',
           style: TextStyle(fontWeight: FontWeight.bold, color: _bgPink),
         ),
         centerTitle: true,
@@ -107,9 +107,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       ),
       body: Column(
         children: [
-          // SEARCH
           Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.all(16),
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
@@ -121,8 +120,6 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               ),
             ),
           ),
-
-          // CONTENT
           Expanded(
             child: _isLoading
                 ? Center(child: CircularProgressIndicator(color: _mainPink))
@@ -137,8 +134,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                       final category = _filteredCategories[index];
                       return Padding(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
+                          horizontal: 15,
+                          vertical: 7,
                         ),
                         child: GestureDetector(
                           onTap: () => _navigateToMeals(category.strCategory),

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'screens/category_list_screen.dart';
 import 'screens/meal_list_screen.dart';
 import 'screens/meal_details_screen.dart';
-import 'screens/random_meal.dart';
 
 void main() {
   runApp(const MealRecipesApp());

@@ -27,7 +27,7 @@ class Meal {
       strYoutube = null;
 
   factory Meal.fromDetailJson(Map<String, dynamic> json) {
-    List<String> ingredientList = [];
+    List<String> list = [];
     for (int i = 1; i <= 20; i++) {
       final ingredient = json['strIngredient$i'];
       final measure = json['strMeasure$i'];
@@ -40,7 +40,7 @@ class Meal {
                 measure.toString().toLowerCase() != 'null')
             ? measure.toString().trim()
             : '';
-        ingredientList.add(
+        list.add(
           measureText.isEmpty
               ? ingredient.toString().trim()
               : '$measureText ${ingredient.toString().trim()}',
@@ -53,7 +53,7 @@ class Meal {
       strMealThumb: json['strMealThumb'] ?? '',
       strCategory: json['strCategory'],
       strInstructions: json['strInstructions'],
-      ingredients: ingredientList,
+      ingredients: list,
       strYoutube: json['strYoutube'],
     );
   }

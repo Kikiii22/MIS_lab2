@@ -28,8 +28,9 @@ class ApiService {
       return (data['meals'] as List)
           .map((json) => Meal.fromJson(json))
           .toList();
+    } else {
+      return [];
     }
-    return [];
   }
 
   static Future<List<Meal>> searchMeals(String category) async {
@@ -42,8 +43,9 @@ class ApiService {
         return (data['meals'] as List)
             .map((e) => Meal.fromDetailJson(e))
             .toList();
+      } else {
+        return [];
       }
-      return [];
     } catch (e) {
       return [];
     }
@@ -55,8 +57,6 @@ class ApiService {
 
     if (response.statusCode == 200) {
       final data = json.decode(response.body);
-
-      //fix
       if (data['meals'] == null || data['meals'].isEmpty) {
         throw Exception('No meal details found');
       }

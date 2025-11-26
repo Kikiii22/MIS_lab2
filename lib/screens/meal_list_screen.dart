@@ -75,17 +75,17 @@ class _MealsScreenState extends State<MealsScreen> {
     return Scaffold(
       backgroundColor: _bgPink,
       appBar: AppBar(
-          flexibleSpace: Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [_mainPink, _bgPink],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+        flexibleSpace: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [_mainPink, _bgPink],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
           ),
+        ),
 
-          centerTitle: true,
+        centerTitle: true,
         title: Text(
           '$category Meals',
           style: TextStyle(fontWeight: FontWeight.bold, color: _bgPink),
@@ -176,15 +176,14 @@ class _MealsScreenState extends State<MealsScreen> {
                       itemCount: _meals.length,
                       itemBuilder: (context, index) {
                         final meal = _meals[index];
-                        return InkWell(
-                          borderRadius: BorderRadius.circular(20),
+                        return GestureDetector(
                           onTap: () => _navigateToMealDetail(meal.idMeal),
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(20),
                               boxShadow: [
                                 BoxShadow(
-                                  color: _lightPink.withOpacity(0.35),
+                                  color: _lightPink,
                                   blurRadius: 8,
                                   offset: const Offset(0, 6),
                                 ),

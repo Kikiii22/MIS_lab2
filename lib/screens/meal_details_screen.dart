@@ -65,7 +65,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
   Widget _buildIngredientsList(List<String> ingredients) {
     return ListView.separated(
-      physics: const NeverScrollableScrollPhysics(),
+      //physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       itemCount: ingredients.length,
       separatorBuilder: (_, __) => const SizedBox(height: 6),
@@ -75,17 +75,11 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(15),
-            boxShadow: [
-              BoxShadow(
-                color: _lightPink,
-                blurRadius: 6,
-                offset: const Offset(0, 3),
-              ),
-            ],
+            boxShadow: [BoxShadow(color: _lightPink, blurRadius: 6)],
           ),
           child: Row(
             children: [
-              const Text('🌸 ', style: TextStyle(fontSize: 18)),
+              const Text('🌸', style: TextStyle(fontSize: 18)),
               Expanded(
                 child: Text(
                   ingredients[index],
@@ -148,7 +142,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
               borderRadius: BorderRadius.circular(25),
               boxShadow: [
                 BoxShadow(
-                  color: _lightPink.withOpacity(0.4),
+                  color: _lightPink,
                   blurRadius: 10,
                   offset: const Offset(0, 6),
                 ),
