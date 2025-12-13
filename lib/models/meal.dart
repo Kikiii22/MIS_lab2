@@ -6,6 +6,7 @@ class Meal {
   List<String>? ingredients;
   String? strYoutube;
   String? strCategory;
+  bool isFavorite;
 
   Meal({
     required this.idMeal,
@@ -15,6 +16,7 @@ class Meal {
     this.strInstructions,
     this.ingredients,
     this.strYoutube,
+    this.isFavorite=false,
   });
 
   Meal.fromJson(Map<String, dynamic> json)
@@ -24,7 +26,9 @@ class Meal {
       strCategory = null,
       strInstructions = null,
       ingredients = null,
-      strYoutube = null;
+      strYoutube = null,
+      isFavorite=false;
+
 
   factory Meal.fromDetailJson(Map<String, dynamic> json) {
     List<String> list = [];
@@ -55,6 +59,7 @@ class Meal {
       strInstructions: json['strInstructions'],
       ingredients: list,
       strYoutube: json['strYoutube'],
+      isFavorite: false,
     );
   }
 }

@@ -1,6 +1,8 @@
 plugins {
     id("com.android.application")
     id("kotlin-android")
+    id ("com.google.gms.google-services") // <-- APPLY PLUGIN HERE
+
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
@@ -11,6 +13,7 @@ android {
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
@@ -41,4 +44,8 @@ android {
 
 flutter {
     source = "../.."
+}
+dependencies {
+    // ADD THIS - it's required when desugaring is enabled
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
 }

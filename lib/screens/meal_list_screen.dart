@@ -1,8 +1,11 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import '../models/favs.dart';
 import '../models/meal.dart';
 import '../services/api.dart';
 import '../widgets/card_meal.dart';
 import 'meal_details_screen.dart';
+import 'favorites.dart';
 
 class MealsScreen extends StatefulWidget {
   static const String routeName = '/meals';
@@ -19,6 +22,33 @@ class _MealsScreenState extends State<MealsScreen> {
   bool _isLoading = true;
   String _errorMessage = '';
   List<Meal> _allMeals = [];
+  String? _fcmToken;
+
+  @override
+  void initState() {
+    super.initState();
+    _getFCMToken();
+  }
+
+  void _getFCMToken() async {
+    String? token = await FirebaseMessaging.instance.getToken();
+    setState(() {
+      _fcmToken = token;
+    });
+    print("FCM Token: $_fcmToken"); // Use this token in Firebase Console
+  }
+
+  void _toggleFavorite(Meal meal) {
+    setState(() {
+      meal.isFavorite = !meal.isFavorite;
+      if (meal.isFavorite) {
+        Favorites.add(meal);
+      } else {
+        Favorites.remove(meal);
+      }
+    });
+  }
+
   final TextEditingController _searchController = TextEditingController();
 
   final Color _mainPink = const Color(0xFFFF6F91);
@@ -103,6 +133,19 @@ class _MealsScreenState extends State<MealsScreen> {
           style: TextStyle(fontWeight: FontWeight.bold, color: _bgPink),
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.favorite, color: Colors.pink),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => FavoritesScreen(
+                    onRemoveFavorite: _toggleFavorite, // callback за отстранување
+                  ),
+                ),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.set_meal, color: Color(0xFFFF6F91)),
             tooltip: 'Random Recipe',
@@ -201,7 +244,8 @@ class _MealsScreenState extends State<MealsScreen> {
                                 ),
                               ],
                             ),
-                            child: MealCard(meal: meal),
+                            child: MealCard(meal: meal,  onFavoriteToggle: () => _toggleFavorite(meal),
+                            ),
                           ),
                         );
                       },
