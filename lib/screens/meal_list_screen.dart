@@ -35,7 +35,7 @@ class _MealsScreenState extends State<MealsScreen> {
     setState(() {
       _fcmToken = token;
     });
-    print("FCM Token: $_fcmToken"); // Use this token in Firebase Console
+    print("FCM Token: $_fcmToken");
   }
 
   void _toggleFavorite(Meal meal) {
@@ -140,7 +140,7 @@ class _MealsScreenState extends State<MealsScreen> {
                 context,
                 MaterialPageRoute(
                   builder: (_) => FavoritesScreen(
-                    onRemoveFavorite: _toggleFavorite, // callback за отстранување
+                    onRemoveFavorite: _toggleFavorite,
                   ),
                 ),
               );

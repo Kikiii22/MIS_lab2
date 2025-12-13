@@ -3,7 +3,7 @@ import '../models/meal.dart';
 
 class MealCard extends StatelessWidget {
   final Meal meal;
-  final VoidCallback? onFavoriteToggle; // optional
+  final VoidCallback? onFavoriteToggle;
 
   const MealCard({
     super.key,
@@ -52,8 +52,6 @@ class MealCard extends StatelessWidget {
               ),
             ],
           ),
-
-          /// ❤️ Favorite icon (ONLY if callback exists)
           if (onFavoriteToggle != null)
             Positioned(
               top: 6,
@@ -61,7 +59,7 @@ class MealCard extends StatelessWidget {
               child: GestureDetector(
                 onTap: onFavoriteToggle,
                 child: CircleAvatar(
-                  backgroundColor: Colors.white.withOpacity(0.9),
+                  backgroundColor: Colors.white,
                   radius: 16,
                   child: Icon(
                     meal.isFavorite

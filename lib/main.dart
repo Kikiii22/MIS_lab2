@@ -9,7 +9,6 @@ import 'screens/category_list_screen.dart';
 import 'screens/meal_list_screen.dart';
 import 'screens/meal_details_screen.dart';
 
-/// 🔔 Background notification handler (REQUIRED)
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -19,18 +18,15 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  /// 🔥 Initialize Firebase
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  /// 🔔 Register background handler
   FirebaseMessaging.onBackgroundMessage(
     _firebaseMessagingBackgroundHandler,
   );
   await NotificationService.init();
 
-  // Initialize Firebase Messaging
   await FirebaseMessagingService.init();
   runApp(const MealRecipesApp());
 }
